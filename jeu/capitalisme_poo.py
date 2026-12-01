@@ -23,7 +23,7 @@ class Logique() :
 
     self.running= True
     self.clock = pygame.time.Clock()
-    self.run()
+
   def run(self):
     self.menu.display_menu()
     pygame.display.flip()
@@ -31,6 +31,8 @@ class Logique() :
       self.menu.handling_events_menu()
       self.clock.tick(60)
 
-pygame.init()
-game=Logique()
+if __name__ == "__main__":
+    pygame.init()
+    game = Logique()
+    game.run
 
