@@ -1,6 +1,6 @@
 import pygame
 class Session():
-  def __init__(self, save):
+  def __init__(self, save,screen):
     self.save =save
     self.file=self.save["file"]
     self.longueur_ecran = self.save["longueur_ecran"]
@@ -9,7 +9,7 @@ class Session():
     self.saved_hauteur_ecran = self.hauteur_ecran
     self.changement_longueur_ecran = self.longueur_ecran
     self.changement_hauteur_ecran = self.hauteur_ecran
-    self.screen = pygame.display.set_mode((self.longueur_ecran, self.hauteur_ecran))
+    self.screen = screen
     self.animation = self.longueur_ecran // 2 + (self.longueur_ecran // 30)
     self.move_animation = self.animation
     self.position_bouton_menu = 0

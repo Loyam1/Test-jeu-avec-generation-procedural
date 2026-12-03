@@ -4,8 +4,9 @@ from .Start import Start
 from .chiffrement import *
 from .write import *
 class Loging(Start):
-  def __init__(self):
+  def __init__(self,screen):
     super().__init__()
+    self.started_screen = screen
     self.position_loging=-1
     self.erone=False
     self.new_user=False
@@ -13,12 +14,15 @@ class Loging(Start):
     self.mot_de_passe = ""
     self.confirmation_mot_de_passe=""
     self.conection = [False, " "]
-    self.user_name_to_short=False
+    self.user_name_to_short=False 
     self.password_to_short = False
     self.user_name_allredy_take=False
     self.different_password =False
-    self.loging_logique()
+    # if __name__ =="capitalisme_poo.py" :
 
+    self.loging_logique()
+    # else :
+    #   self.identifiant="test"
   def display_loging(self):
     self.started_screen.fill("black")
     pygame.draw.rect(self.started_screen, "red",pygame.Rect(0, self.hauteur_ecran // 2 - (self.hauteur_ecran // 20), self.longueur_ecran,self.hauteur_ecran // 10))

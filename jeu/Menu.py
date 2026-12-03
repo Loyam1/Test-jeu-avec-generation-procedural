@@ -6,7 +6,6 @@ from .write import listening
 #class Menu(Session,Joueur):
 class Menu():
   def __init__(self,joueur,session):
-   # super().__init__()
    self.joueur=joueur
    self.session=session
   def display_menu(self, clear=True, middle=False):
@@ -35,13 +34,15 @@ class Menu():
     pygame.draw.rect(self.session.screen, "black", pygame.Rect((self.session.longueur_ecran // 2 - (self.session.longueur_ecran // 6)) + self.session.move_animation, 0, self.session.longueur_ecran, self.session.hauteur_ecran))
     pygame.draw.rect(self.session.screen, "red", pygame.Rect((self.session.longueur_ecran // 2 - (self.session.longueur_ecran // 6)) + self.session.move_animation, self.session.hauteur_ecran // 2 - (self.session.hauteur_ecran // 20), self.session.longueur_ecran, self.session.hauteur_ecran // 10))
     print_in_screen(self.session.screen, "sauvgarder les paramètres écran", [(self.session.longueur_ecran // 2 - (self.session.longueur_ecran // 6)) + self.session.move_animation, self.session.hauteur_ecran // 2 - round(self.session.hauteur_ecran / 100 * 3) - ((2 + self.session.position_bouton_parametre) * self.session.hauteur_ecran // 10)], size=self.session.hauteur_ecran // 10)
-    print_in_screen(self.session.screen, f"longueur de l'écran: {self.changement_longueur_ecran}", [(self.session.longueur_ecran // 2 - (self.session.longueur_ecran // 10)) + self.session.move_animation, self.session.hauteur_ecran // 2 - round(self.session.hauteur_ecran / 100 * 3) - ((1 + self.session.position_bouton_parametre) * self.session.hauteur_ecran // 10)], size=self.session.hauteur_ecran // 10)
-    print_in_screen(self.session.screen, f"hauteur de l'écran:   {self.changement_hauteur_ecran}", [(self.session.longueur_ecran // 2 - (self.session.longueur_ecran // 10)) + self.session.move_animation, self.session.hauteur_ecran // 2 - round(self.session.hauteur_ecran / 100 * 3) - (self.session.position_bouton_parametre * self.session.hauteur_ecran // 10)], size=self.session.hauteur_ecran // 10)
+    print_in_screen(self.session.screen, f"longueur de l'écran: {self.session.changement_longueur_ecran}", [(self.session.longueur_ecran // 2 - (self.session.longueur_ecran // 10)) + self.session.move_animation, self.session.hauteur_ecran // 2 - round(self.session.hauteur_ecran / 100 * 3) - ((1 + self.session.position_bouton_parametre) * self.session.hauteur_ecran // 10)], size=self.session.hauteur_ecran // 10)
+    print_in_screen(self.session.screen, f"hauteur de l'écran:   {self.session.changement_hauteur_ecran}", [(self.session.longueur_ecran // 2 - (self.session.longueur_ecran // 10)) + self.session.move_animation, self.session.hauteur_ecran // 2 - round(self.session.hauteur_ecran / 100 * 3) - (self.session.position_bouton_parametre * self.session.hauteur_ecran // 10)], size=self.session.hauteur_ecran // 10)
 
   def handling_events_menu(self):
     for event in pygame.event.get():
       if event.type == pygame.QUIT:
         self.session.running = False
+        self.quit_game()
+
     def up_or_down():
       if take_key_and_actualise(pygame.K_UP) or take_key_and_actualise(pygame.K_z):
         return 1
@@ -64,7 +65,7 @@ class Menu():
     if take_key_and_actualise(pygame.K_RETURN):
       if self.session.interface_actuelle=="menu":
         if  self.session.position_bouton_menu==-2:
-          save_game(self.session.file, self.joueur.carburantT, self.joueur.argent, self.joueur.Ncarburant, self.joueur.amorti,self.joueur.Namorti,self.saved_hauteur_ecran,self.saved_longueur_ecran)
+          save_game(self.session.file, self.joueur.carburantT, self.joueur.argent, self.joueur.Ncarburant, self.joueur.amorti,self.joueur.Namorti,self.session.saved_hauteur_ecran,self.session.saved_longueur_ecran)
           self.session.running=False
         elif self.session.position_bouton_menu==-1:
           for i in range(-self.session.animation, -100, 2):
@@ -109,42 +110,45 @@ class Menu():
           pygame.display.flip()
           escape = False
           while not take_key_and_actualise(pygame.K_RETURN) and not escape:
-            self.changement_hauteur_ecran = listening(self.changement_hauteur_ecran, letre=False, symbole=False)
+            self.session.changement_hauteur_ecran = listening(self.session.changement_hauteur_ecran, letre=False, symbole=False)
             self.display_parametre()
-            self.changement_hauteur_ecran = 0
+            self.session.changement_hauteur_ecran = 0
             pygame.display.flip()
             if pygame.key.get_pressed()[pygame.K_z] and (
                 pygame.key.get_pressed()[pygame.K_RCTRL] or pygame.key.get_pressed()[pygame.K_LCTRL]):
               escape = True
-              self.changement_hauteur_ecran = self.changement_hauteur_ecran
-          self.changement_hauteur_ecran = self.changement_hauteur_ecran
+              self.session.changement_hauteur_ecran = self.session.changement_hauteur_ecran
+          self.session.changement_hauteur_ecran = self.session.changement_hauteur_ecran
           self.session.screen = pygame.display.set_mode((self.session.longueur_ecran, self.session.hauteur_ecran))
           self.display_menu()
           self.display_parametre()
           pygame.display.flip()
         elif self.session.position_bouton_parametre==-1:
-          self.changement_longueur_ecran = 0
+          self.session.changement_longueur_ecran = 0
           self.display_parametre()
           pygame.display.flip()
           escape = False
           while not take_key_and_actualise(pygame.K_RETURN) and not escape:
-            self.changement_longueur_ecran=listening(self.changement_longueur_ecran,letre=False,symbole=False)
+            self.session.changement_longueur_ecran=listening(self.session.changement_longueur_ecran,letre=False,symbole=False)
             self.display_parametre()
             pygame.display.flip()
             if pygame.key.get_pressed()[pygame.K_z]and (pygame.key.get_pressed()[pygame.K_RCTRL] or pygame.key.get_pressed()[pygame.K_LCTRL]):
               escape = True
-              self.changement_hauteur_ecran = self.session.longueur_ecran
-          self.session.longueur_ecran = self.changement_longueur_ecran
+              self.session.changement_hauteur_ecran = self.session.longueur_ecran
+          self.session.longueur_ecran = self.session.changement_longueur_ecran
           self.session.screen = pygame.display.set_mode((self.session.longueur_ecran, self.session.hauteur_ecran))
           self.display_menu()
           self.display_parametre()
           pygame.display.flip()
         elif self.session.position_bouton_parametre==-2:
-          self.saved_hauteur_ecran=self.session.hauteur_ecran
-          self.saved_longueur_ecran=self.session.longueur_ecran
+          self.session.saved_hauteur_ecran=self.session.hauteur_ecran
+          self.session.saved_longueur_ecran=self.session.longueur_ecran
     if take_key_and_actualise(pygame.K_LEFT) and (self.session.interface_actuelle=="magasin"or self.session.interface_actuelle=="paramètre"):
       for i in range(100, self.session.animation, 2):
         self.session.move_animation = i
         self.display_menu(clear=False, middle=True)
         pygame.display.flip()
       self.session.interface_actuelle="menu"
+
+  def quit_game(self) :
+    pygame.display.quit()

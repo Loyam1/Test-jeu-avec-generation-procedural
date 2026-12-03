@@ -14,9 +14,13 @@ from .Save import loading_save
 #class Logique (Menu):
 class Logique() : 
   def __init__(self):
-    self.loging = Loging()
+
+    self.longueur_ecran =1200
+    self.hauteur_ecran =600
+    self.started_screen = pygame.display.set_mode((self.longueur_ecran, self.hauteur_ecran))
+    self.loging = Loging(self.started_screen)
     self.save = loading_save(self.loging.identifiant)
-    self.session = Session(self.save)
+    self.session = Session(self.save,self.started_screen)
     self.joueur = Joueur(self.session.save)
    
     self.menu = Menu(self.joueur, self.session)
@@ -34,5 +38,5 @@ class Logique() :
 if __name__ == "__main__":
     pygame.init()
     game = Logique()
-    game.run
+    game.run()
 
