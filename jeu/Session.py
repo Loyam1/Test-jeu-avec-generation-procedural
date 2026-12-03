@@ -1,5 +1,4 @@
 import pygame
-from .Loging import *
 class Session():
   def __init__(self, save):
     self.save =save

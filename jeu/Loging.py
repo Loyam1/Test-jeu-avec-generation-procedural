@@ -1,6 +1,6 @@
 from .print_in_screen import *
 from .Save import *
-from .Start import *
+from .Start import Start
 from .chiffrement import *
 from .write import *
 class Loging(Start):
@@ -39,7 +39,6 @@ class Loging(Start):
     else:
       print_in_screen(self.started_screen, "nouvelle utilisateur", [(self.longueur_ecran // 2 - (self.longueur_ecran // 3)),self.hauteur_ecran // 2 - round(self.hauteur_ecran / 100 * 3) - ((-1 + self.position_loging) * self.hauteur_ecran // 10)],size=self.hauteur_ecran // 10)
   def loging_logique(self):
-    pygame.event.get()
     self.display_loging()
     pygame.display.flip()
     while not self.conection[0]:
